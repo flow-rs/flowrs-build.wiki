@@ -1,3 +1,5 @@
+Packages are used to describe types (nodes are types as well) that are available and reflect exactly the corresponding Rust packages (without describing all types in the Rust package). 
+
 # Fields
 
 The package format uses JSON syntax and contains the following elements: 
