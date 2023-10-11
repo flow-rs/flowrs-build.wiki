@@ -1,4 +1,4 @@
-Packages are used to describe types (nodes are types as well) that are available and reflect exactly the corresponding Rust packages (without describing all types in the Rust package). 
+Packages are used to describe available types (and nodes which are types as well) and reflect exactly the corresponding Rust packages (without describing all types in the Rust package). Types are described together with possible type arguments and constructors. The code generator that transforms flow project json files into Rust code uses this information.  
 
 # Fields
 
