@@ -1,3 +1,6 @@
+A flow project describes nodes and their connections. 
+It is used to generate a cargo project of that particular flow.
+
 # Fields
 
 The flow project format uses JSON syntax and contains the following elements: 
