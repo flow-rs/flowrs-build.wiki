@@ -24,7 +24,7 @@ All fields are not mandatory. However, it is important that `flow_package_folder
  .\service_main.exe --config-file config.json
 ```
 Runs the service with a config file named "config.json". 
-### Endpoints
+# Endpoints
 
 - /packages/[package_name]: GET (get description of package [package_name])  
 - /packages/: GET (get all package descriptions)
