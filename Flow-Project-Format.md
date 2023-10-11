@@ -1,5 +1,5 @@
-A flow project describes nodes and their connections. 
-It is used to generate a cargo project of that particular flow.
+A flow project file describes nodes and their connections. 
+It is used to generate a cargo project of that particular flow which is then compiled for a specific target architecture.
 
 # Fields
 
