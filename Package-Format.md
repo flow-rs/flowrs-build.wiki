@@ -23,7 +23,7 @@ The package format uses JSON syntax and contains the following elements:
 
 ## Constructor: 
 Reflects the flowrs_build::package::Constructor enumeration. 
-Describes in detail how code for constructor function should be created. 
+Describes in detail how code for the constructor function should be created. 
 The necessary fields depend on the enumeration type. 
 Currently, the following types exist: 
 
