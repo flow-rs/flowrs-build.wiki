@@ -1,5 +1,3 @@
-# Flow Project Format Description 
-
 The flow project format uses JSON syntax and contains the following elements: 
 
 ## Fields
