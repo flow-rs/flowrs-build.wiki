@@ -1,6 +1,6 @@
-The flow project format uses JSON syntax and contains the following elements: 
+# Fields
 
-## Fields
+The flow project format uses JSON syntax and contains the following elements: 
 
 
 Flow Project: 
@@ -31,7 +31,7 @@ Connection:
 - **to_input**: Name of the input edge (type: String).
 
 
-## Example
+# Example
 
 ```
 {
