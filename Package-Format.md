@@ -18,8 +18,8 @@ The package format uses JSON syntax and contains the following elements:
 - **modules**: Modules defined in this module (type: Dictionary of Module objects (key: module name, value: Module object)).
 
 ## Type: 
-- **inputs**: Optional list of input edges. If the type implements the Node trait, this needs to be set (type: List of Strings). 
-- **outputs**: Optional list of output edges. If the type implements the Node trait, this needs to be set (type: List of Strings).
+- **inputs**: Optional list of input edges. If the type implements the Node trait, this needs to be set (type: Dictionary of TypeDescription objects (key: input name, vaue: TypeDescription object)). 
+- **outputs**: Optional list of output edges. If the type implements the Node trait, this needs to be set (type: Dictionary of TypeDescription objects (key: output name, vaue: TypeDescription object)).
 - **type_parameters**: Optional list of type parameters in case the type is generic (type: List of Strings).
 - **constructors**: Constructors that can be used to create an instance of this type (type: Dictionary (key: constructor name, value: Constructor object)).
 
@@ -62,7 +62,7 @@ A constructor with arbitrary arguments.
 
 #### Argument: 
 - **name**: The name of the argument (type: String).
-- **type**: The argument type (type: ArgumentType)
+- **type**: The argument type (type: TypeDescription)
 - **passing**: Describes how the argument is passed to the constructor function (type: ArgumentPassing)
 - **construction**: Describes how the argument is constructed (type: ArgumentConstruction)
 
@@ -76,7 +76,7 @@ A constructor with arbitrary arguments.
 - **ExistingObject**: One of the global objects (change_observer, context).
 - **Constructor**: Name of the constructor to use for argument construction (type: String).
 
-#### ArgumentType: Enumeration 
+#### TypeDescription: Enumeration 
 - **Type**: A specific type (that can have additional type parameters).
   - **name**: Name of the type (type: String).
   - **type_parameters**: Optional list of type parameters (type: List of ArgumentType objects).
