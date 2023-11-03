@@ -87,54 +87,56 @@ A constructor with arbitrary arguments.
 
 Example: 
 ```
-"ValueNode":{
-                           "outputs":{
-                              "output":{
-                                 "type":{
-                                    "Generic":{
-                                       "name":"I"
-                                    }
-                                 }
-                              }
-                           },
-                           "type_parameters":[
-                              "I"
-                           ],
-                           "constructors":{
-                              "New":{
-                                 "NewWithArbitraryArgs":{
-                                    "arguments":[
-                                       {
-                                          "type":{
-                                             "Generic":{
-                                                "name":"I"
-                                             }
-                                          },
-                                          "name":"value",
-                                          "passing":"Move",
-                                          "construction":{
-                                             "Constructor":"Json"
-                                          }
-                                       },
-                                       {
-                                          "type":{
-                                             "Type":{
-                                                "name":"()"
-                                             }
-                                          },
-                                          "name":"change_observer",
-                                          "passing":"Clone",
-                                          "construction":{
-                                             "ExistingObject":[
-                                                
-                                             ]
-                                          }
-                                       }
-                                    ]
-                                 }
-                              }
-                           }
+{
+   "ValueNode":{
+      "outputs":{
+         "output":{
+            "type":{
+               "Generic":{
+                  "name":"I"
+               }
+            }
+         }
+      },
+      "type_parameters":[
+         "I"
+      ],
+      "constructors":{
+         "New":{
+            "NewWithArbitraryArgs":{
+               "arguments":[
+                  {
+                     "type":{
+                        "Generic":{
+                           "name":"I"
                         }
+                     },
+                     "name":"value",
+                     "passing":"Move",
+                     "construction":{
+                        "Constructor":"Json"
+                     }
+                  },
+                  {
+                     "type":{
+                        "Type":{
+                           "name":"()"
+                        }
+                     },
+                     "name":"change_observer",
+                     "passing":"Clone",
+                     "construction":{
+                        "ExistingObject":[
+                           
+                        ]
+                     }
+                  }
+               ]
+            }
+         }
+      }
+   }
+}
 ``` 
 
 ### FromJson
