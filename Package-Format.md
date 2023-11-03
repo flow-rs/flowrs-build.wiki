@@ -18,8 +18,8 @@ The package format uses JSON syntax and contains the following elements:
 - **modules**: Modules defined in this module (type: Dictionary of Module objects (key: module name, value: Module object)).
 
 ## Type: 
-- **inputs**: Optional list of input edges. If the type implements the Node trait, this needs to be set (type: Dictionary of TypeDescription objects (key: input name, vaue: TypeDescription object)). 
-- **outputs**: Optional list of output edges. If the type implements the Node trait, this needs to be set (type: Dictionary of TypeDescription objects (key: output name, vaue: TypeDescription object)).
+- **inputs**: Optional list of input edges. If the type implements the Node trait, this needs to be set (type: Dictionary of TypeDescription objects (key: input name, value: TypeDescription object)). 
+- **outputs**: Optional list of output edges. If the type implements the Node trait, this needs to be set (type: Dictionary of TypeDescription objects (key: output name, value: TypeDescription object)).
 - **type_parameters**: Optional list of type parameters in case the type is generic (type: List of Strings).
 - **constructors**: Constructors that can be used to create an instance of this type (type: Dictionary (key: constructor name, value: Constructor object)).
 
