@@ -88,50 +88,53 @@ A constructor with arbitrary arguments.
 Example: 
 ```
 "ValueNode":{
-    "inputs":[
-        
-    ],
-    "outputs":[
-        "output"
-    ],
-    "type_parameters":[
-        "I"
-    ],
-    "constructors":{
-        "New":{
-            "NewWithArbitraryArgs":{
-            "arguments":[
-                {
-                    "type":{
-                        "Generic":{
-                        "name":"I"
+                           "outputs":{
+                              "output":{
+                                 "type":{
+                                    "Generic":{
+                                       "name":"I"
+                                    }
+                                 }
+                              }
+                           },
+                           "type_parameters":[
+                              "I"
+                           ],
+                           "constructors":{
+                              "New":{
+                                 "NewWithArbitraryArgs":{
+                                    "arguments":[
+                                       {
+                                          "type":{
+                                             "Generic":{
+                                                "name":"I"
+                                             }
+                                          },
+                                          "name":"value",
+                                          "passing":"Move",
+                                          "construction":{
+                                             "Constructor":"Json"
+                                          }
+                                       },
+                                       {
+                                          "type":{
+                                             "Type":{
+                                                "name":"()"
+                                             }
+                                          },
+                                          "name":"change_observer",
+                                          "passing":"Clone",
+                                          "construction":{
+                                             "ExistingObject":[
+                                                
+                                             ]
+                                          }
+                                       }
+                                    ]
+                                 }
+                              }
+                           }
                         }
-                    },
-                    "name":"value",
-                    "passing":"Move",
-                    "construction":{
-                        "Constructor":"Json"
-                    }
-                },
-                {
-                    "type":{
-                        "Type":{
-                        "name":"()"
-                        }
-                    },
-                    "name":"change_observer",
-                    "passing":"Clone",
-                    "construction":{
-                        "ExistingObject":[
-                        
-                        ]
-                    }
-                }
-            ]
-            }
-        }
-    }
-}
 ``` 
 
 ### FromJson
@@ -210,12 +213,24 @@ Example:
                      },
                      "types":{
                         "DebugNode":{
-                           "inputs":[
-                              "input"
-                           ],
-                           "outputs":[
-                              "output"
-                           ],
+                           "inputs":{
+                              "input":{
+                                 "type":{
+                                    "Generic":{
+                                       "name":"I"
+                                    }
+                                 }
+                              }
+                           },
+                           "outputs":{
+                              "output":{
+                                 "type":{
+                                    "Generic":{
+                                       "name":"I"
+                                    }
+                                 }
+                              }
+                           },
                            "type_parameters":[
                               "I"
                            ],
@@ -240,12 +255,15 @@ Example:
                            }
                         },
                         "ValueNode":{
-                           "inputs":[
-                              
-                           ],
-                           "outputs":[
-                              "output"
-                           ],
+                           "outputs":{
+                              "output":{
+                                 "type":{
+                                    "Generic":{
+                                       "name":"I"
+                                    }
+                                 }
+                              }
+                           },
                            "type_parameters":[
                               "I"
                            ],
@@ -321,13 +339,31 @@ Example:
                            }
                         },
                         "TimerNode":{
-                           "inputs":[
-                              "config_input",
-                              "token_input"
-                           ],
-                           "outputs":[
-                              "token_output"
-                           ],
+                           "inputs":{
+                              "config_input":{
+                                 "type":{
+                                    "Type":{
+                                       "name":"flowrs_std::nodes::timer::TimerNodeConfig"
+                                    }
+                                 }
+                              },
+                              "token_input":{
+                                 "type":{
+                                    "Generic":{
+                                       "name":"U"
+                                    }
+                                 }
+                              }
+                           },
+                           "outputs":{
+                              "token_output":{
+                                 "type":{
+                                    "Generic":{
+                                       "name":"U"
+                                    }
+                                 }
+                              }
+                           },
                            "type_parameters":[
                               "T",
                               "U"
