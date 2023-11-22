@@ -474,7 +474,9 @@ Example:
 }
 ```
 
-# How-To: Creating a new flow package
+
+# How-Tos
+## How-To: Create a new flow package
 For creating a new flow package, add a new JSON file to the flow-packages folder (in florws-build/flow-packages). 
 It should have the same name and version like the corresponding Rust package (e.g. flowrs-std.json for the flowrs-std package).
 Flow packages directly map to Rust packages and reflect their structure. 
