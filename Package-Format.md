@@ -753,7 +753,7 @@ impl<I, O> SimpleNode<I, O>
 where
     I: Clone, O: Clone
 {
-    pub fn new(v: alloc::vec::Vec<I>, change_observer: Option<&ChangeObserver>) -> Self {
+    pub fn new(v: std::vec::Vec<I>, change_observer: Option<&ChangeObserver>) -> Self {
         Self {
             v,
             input: Input::new(),
@@ -774,7 +774,7 @@ We have to adapt the JSON definition as follows:
                {
                   "type":{
                      "Type":{
-                        "name":"alloc::vec::Vec",
+                        "name":"std::vec::Vec",
                         "type_parameters":[
                            {
                               "Generic":{
@@ -810,6 +810,36 @@ We have to adapt the JSON definition as follows:
    }
 }
 ```
-
+Keep in mind, that, in order to make this work, you also need a JSON package "std" with the "Vec" type:
+```
+{
+   "name":"std",
+   "version":"1.0.0",
+   "crates":{
+      "std":{
+         "types":{
+            
+         },
+         "modules":{
+            "vec":{
+               "types":{
+                  "Vec":{
+                     "type_parameters":[
+                        "I"
+                     ],
+                     "constructors":{
+                        "Json":"FromJson"
+                     }
+                  }
+               },
+               "modules":{
+                  
+               }
+            }
+         }
+      }
+   }
+}
  
+```
 
