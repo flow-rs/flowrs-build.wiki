@@ -476,7 +476,7 @@ Example:
 
 
 # How-Tos
-## How-To: Create a new flow package
+## 1. How-To: Create a new flow package
 For creating a new flow package, add a new JSON file to the flow-packages folder (in florws-build/flow-packages). 
 It should have the same name and version like the corresponding Rust package (e.g. flowrs-std.json for the flowrs-std package).
 Flow packages directly map to Rust packages and reflect their structure. 
@@ -528,7 +528,7 @@ It directly reflects the definition of the Rust struct DebugNode whose full Rust
 BTW: Nodes are also types which contain additional input and output declarations.
 If a certain type should be instantiated within the initialization of a flow (like nodes used in the flow or constructor parameters of that nodes) it must be defined in a flow package.
 
-## How-To: Add a new simple type to a flow package
+## 2. How-To: Add a new simple type to a flow package
 Let's say we want to add a new type named "ValueType" that should be instantiated using a JSON constructor. 
 We choose a module in the flow package (based on the location of the corresponding Rust struct) and add our new type to its "types" dictionary: 
 ```
@@ -566,7 +566,7 @@ If a node type has a constructor with an additional context parameter, another p
 ```
 If a type implements the default trait, a constructor of type "FromDefault" can be added.
 
-## How-To: Add a new node type to a flow package
+## 3. How-To: Add a new node type to a flow package
 Node types are types with inputs and outputs. 
 A node's Rust struct might look like this: 
 ```
@@ -692,6 +692,60 @@ When do we specify the type parameters? This happens in the flow-project.json:
    }
 }
 ```
+## 4. How-To: Add a new node type with an arbitrary constructor
+Let's modify the constructor of the node type SimpleNode a bit: 
+```
+impl SimpleNode{
+    pub fn new(v: i32, change_observer: Option<&ChangeObserver>) -> Self {
+        Self {
+            output: Output::new(change_observer),
+            input: Input::new()
+            value: value
+        }
+    }
+}
+```
+For the json-definition, there exists no pre-defined constructor that could be used, so we have to define it explicitly: 
+```
+"SimpleNode":{
+   "constructors":{
+      "NewWithValue":{
+         "NewWithArbitraryArgs":{
+            "arguments":[
+               {
+                  "type":{
+                     "Type":{
+                        "name":"i32"
+                     }
+                  },
+                  "name":"v",
+                  "passing":"Move",
+                  "construction":{
+                     "Constructor":"Json"
+                  }
+               },
+               {
+                  "type":{
+                     "Type":{
+                        "name":"()"
+                     }
+                  },
+                  "name":"change_observer",
+                  "passing":"Clone",
+                  "construction":{
+                     "ExistingObject":[
+                        
+                     ]
+                  }
+               }
+            ]
+         }
+      }
+   }
+}
+```
+The arguments field models the constructor function's arguments. The first argument "v" is of type i32 and is created using JSON deserialization (all built-in types like i32, i64 or char have a default constructor "Default" and a FromJson constructor "Json"). It is moved into the constructor function.
+The second argument "change_observer" uses an already existing object with the same name (ChangeObserver instantiation happens implicitly and before node instantiation. Thus, it does not have to be created explicitly. This is also the reason why we do specify the "()"-type by convention. We do not have to have a defined constructor). The argument is passed via cloning.
 
 
 
