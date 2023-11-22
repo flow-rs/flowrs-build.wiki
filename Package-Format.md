@@ -473,3 +473,56 @@ Example:
    }
 }
 ```
+
+# How-To: Creating a new flow package
+For creating a new flow package, add a new JSON file to the flow-packages folder (in florws-build/flow-packages). 
+It should have the same name and version like the corresponding Rust package (e.g. flowrs-std.json for the flowrs-std package).
+Flow packages directly map to Rust packages and reflect their structure. 
+That means e.g. that crates in the Rust package have their counterpart in the flow package JSON: 
+```
+{
+   "name":"flowrs-std",
+   "version":"1.0.0",
+   "crates":{
+      "flowrs_std":{
+        ...
+   }
+}
+```
+Like Rust crates, flow crates can have modules (which can contain modules) and types. 
+See for example the type DebugNode: 
+```
+{
+   "name":"flowrs-std",
+   "version":"1.0.0",
+   "crates":{
+      "flowrs_std":{
+         "types":{
+            
+         },
+         "modules":{
+            "nodes":{
+               "types":{
+                  
+               },
+               "modules":{
+                  "debug":{
+                     "modules":{
+                        "types":{
+                           "DebugNode":{
+                          
+                           }
+                        }
+                     }
+                  }
+               }
+            }
+         }
+      }
+   }
+}
+```
+It directly reflects the definition of the Rust struct DebugNode whose full Rust name is flowrs_std::nodes::debug::DebugNode (see also flowrs-std/nodes/debug.rs).
+BTW: Nodes are also types which contain additional input and output declarations.
+If a certain type should be instantiated within the initialization of a flow (like nodes used in the flow or constructor parameters of that nodes) it must be defined in a flow package.
+
