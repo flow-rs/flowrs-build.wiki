@@ -748,7 +748,7 @@ The arguments field models the constructor function's arguments. The first argum
 The second argument "change_observer" uses an already existing object with the same name (ChangeObserver instantiation happens implicitly and before node instantiation. Thus, it does not have to be created explicitly. This is also the reason why we do specify the "()"-type by convention. We do not have to have a defined constructor). The argument is passed via cloning.
 
 What if we want to use a generic type as argument type?
-
+```
 impl<I, O> SimpleNode<I, O>
 where
     I: Clone, O: Clone
@@ -761,6 +761,7 @@ where
         }
     }
 }
+```
 
 We have to adapt the JSON definition as follows: 
 
