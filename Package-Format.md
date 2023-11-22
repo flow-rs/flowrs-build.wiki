@@ -530,7 +530,7 @@ If a certain type should be instantiated within the initialization of a flow (li
 
 ## How-To: Add a new simple type to a flow package
 Let's say we want to add a new type named "ValueType" that should be instantiated using a JSON constructor. 
-We choose a module in the flow package (based on the location of the corresponding Rust struct) and add to its "types" dictionary our new type: 
+We choose a module in the flow package (based on the location of the corresponding Rust struct) and add our new type to its "types" dictionary: 
 ```
  "ValueType":{
       "constructors":{
@@ -538,8 +538,8 @@ We choose a module in the flow package (based on the location of the correspondi
       }
    }
 ```
-It has a constructor named "Json" that is of type "FromJson" which means the type can be instantiated using JSON-encoded input data (which is defined in the flow project JSON's "data" field).
-If the type just has a simple "new" constructor without parameters, one would define a constructor of type "New": 
+It has a constructor named "Json" that is of type "FromJson" which means that the type can be instantiated using JSON-encoded input data (which is defined in the flow project JSON's "data" field).
+If the type has just a simple "new" constructor without parameters, one would define a constructor of type "New": 
 ```
  "ValueType":{
       "constructors":{
@@ -550,7 +550,7 @@ If the type just has a simple "new" constructor without parameters, one would de
 Node types often have constructors with a single argument, the change_observer. 
 Defining this constructor is easy: 
 ```
- "ValueType":{
+ "NodeType":{
       "constructors":{
          "New":{"NewWithObserver": {}},
       }
@@ -558,7 +558,7 @@ Defining this constructor is easy:
 ```
 If a node type has a constructor with an additional context parameter, another pre-defined constructor exists:
 ```
- "ValueType":{
+ "NodeType":{
       "constructors":{
          "New":{"NewWithObserverAndContext": {}},
       }
@@ -566,4 +566,134 @@ If a node type has a constructor with an additional context parameter, another p
 ```
 If a type implements the default trait, a constructor of type "FromDefault" can be added.
 
+## How-To: Add a new node type to a flow package
+Node types are types with inputs and outputs. 
+A node's Rust struct might look like this: 
+```
+#[derive(RuntimeConnectable)]
+pub struct SimpleNode
+{
+    #[input]
+    pub input: Input<i32>,
+    #[output]
+    pub output: Output<String>,
+}
+```
+It has one input for items of type i32 and one output for items of type String.
+The corresponding JSON definition would look like this: 
+```
+"SimpleNode":{
+      "inputs":{
+         "input":{
+            "type":{
+               "Type":{
+                  "name":"i32"
+               }
+            }
+         }
+      },
+      "outputs":{
+         "output":{
+            "type":{
+               "Type":{
+                  "name":"String"
+               }
+            }
+         }
+      }
+   }
+```
+Currently, this node type does not have any constructor function, so let's add a simple constructor: 
+```
+impl SimpleNode{
+    pub fn new(change_observer: Option<&ChangeObserver>) -> Self {
+        Self {
+            output: Output::new(change_observer),
+            input: Input::new()
+        }
+    }
+}
+```
+On the JSON-side, we can specify now, that our type has this particular constructor (let's assume that this node type is defined in a package flowrs_simple within module nodes/simple): 
+```
+"SimpleNode":{
+   "constructors":{
+      "New":{
+         "NewWithObserver":{
+            
+         }
+      }
+   }
+}
+```
+This constructor can then be referenced when defining a new node within the flow-project.json: 
+```
+"flow":{
+   "nodes":{
+      "simple_node_1":{
+         "node_type":"flowrs_simple::nodes::simple::SimpleNode",
+         "constructor":"New"
+      }     
+   }
+}
+```
+Now, let's reimplement this node for generic in- and outputs: 
+
+```
+#[derive(RuntimeConnectable)]
+pub struct SimpleNode<I, O> where I: Clone, O: Clone
+{
+    #[input]
+    pub input: Input<I>,
+    #[output]
+    pub output: Output<O>,
+}
+```
+And the corresponding JSON: 
+```
+"SimpleNode":{
+   "type_parameters":[
+      "I",
+      "O"
+   ],
+   "inputs":{
+      "input":{
+         "type":{
+            "Generic":{
+               "name":"I"
+            }
+         }
+      }
+   },
+   "outputs":{
+      "output":{
+         "type":{
+            "Generic":{
+               "name":"O"
+            }
+         }
+      }
+   }
+}
+```
+When do we specify the type parameters? This happens in the flow-project.json: 
+
+```
+"flow":{
+   "nodes":{
+      "simple_node_1":{
+         "node_type":"flowrs_simple::nodes::simple::SimpleNode",
+         "constructor":"New",
+         "type_parameters":{
+            "I":"i32",
+            "O":"String"
+         }
+      }
+   }
+}
+```
+
+
+
+ 
 
