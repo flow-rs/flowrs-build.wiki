@@ -705,7 +705,7 @@ impl SimpleNode{
     }
 }
 ```
-For the json-definition, there exists no pre-defined constructor that could be used, so we have to define it explicitly: 
+For the JSON definition, there exists no pre-defined constructor that could be used, so we have to define it ourselves explicitly: 
 ```
 "SimpleNode":{
    "constructors":{
