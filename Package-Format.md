@@ -747,7 +747,68 @@ For the json-definition, there exists no pre-defined constructor that could be u
 The arguments field models the constructor function's arguments. The first argument "v" is of type i32 and is created using JSON deserialization (all built-in types like i32, i64 or char have a default constructor "Default" and a FromJson constructor "Json"). It is moved into the constructor function.
 The second argument "change_observer" uses an already existing object with the same name (ChangeObserver instantiation happens implicitly and before node instantiation. Thus, it does not have to be created explicitly. This is also the reason why we do specify the "()"-type by convention. We do not have to have a defined constructor). The argument is passed via cloning.
 
+What if we want to use a generic type as argument type?
 
+impl<I, O> SimpleNode<I, O>
+where
+    I: Clone, O: Clone
+{
+    pub fn new(v: alloc::vec::Vec<I>, change_observer: Option<&ChangeObserver>) -> Self {
+        Self {
+            v,
+            input: Input::new(),
+            output: Output::new(change_observer),
+        }
+    }
+}
+
+We have to adapt the JSON definition as follows: 
+
+```
+"SimpleNode":{
+   "constructors":{
+      "NewWithValue":{
+         "NewWithArbitraryArgs":{
+            "arguments":[
+               {
+                  "type":{
+                     "Type":{
+                        "name":"alloc::vec::Vec",
+                        "type_parameters":[
+                           {
+                              "Generic":{
+                                 "name":"I"
+                              }
+                           }
+                        ]
+                     }
+                  },
+                  "name":"v",
+                  "passing":"Move",
+                  "construction":{
+                     "Constructor":"Json"
+                  }
+               },
+               {
+                  "type":{
+                     "Type":{
+                        "name":"()"
+                     }
+                  },
+                  "name":"change_observer",
+                  "passing":"Clone",
+                  "construction":{
+                     "ExistingObject":[
+                        
+                     ]
+                  }
+               }
+            ]
+         }
+      }
+   }
+}
+```
 
  
 
