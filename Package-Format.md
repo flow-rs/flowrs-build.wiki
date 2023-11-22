@@ -528,3 +528,42 @@ It directly reflects the definition of the Rust struct DebugNode whose full Rust
 BTW: Nodes are also types which contain additional input and output declarations.
 If a certain type should be instantiated within the initialization of a flow (like nodes used in the flow or constructor parameters of that nodes) it must be defined in a flow package.
 
+## How-To: Add a new simple type to a flow package
+Let's say we want to add a new type named "ValueType" that should be instantiated using a JSON constructor. 
+We choose a module in the flow package (based on the location of the corresponding Rust struct) and add to its "types" dictionary our new type: 
+```
+ "ValueType":{
+      "constructors":{
+         "Json":"FromJson"
+      }
+   }
+```
+It has a constructor named "Json" that is of type "FromJson" which means the type can be instantiated using JSON-encoded input data (which is defined in the flow project JSON's "data" field).
+If the type just has a simple "new" constructor without parameters, one would define a constructor of type "New": 
+```
+ "ValueType":{
+      "constructors":{
+         "New":"New"
+      }
+   }
+```
+Node types often have constructors with a single argument, the change_observer. 
+Defining this constructor is easy: 
+```
+ "ValueType":{
+      "constructors":{
+         "New":{"NewWithObserver": {}},
+      }
+   }
+```
+If a node type has a constructor with an additional context parameter, another pre-defined constructor exists:
+```
+ "ValueType":{
+      "constructors":{
+         "New":{"NewWithObserverAndContext": {}},
+      }
+   }
+```
+If a type implements the default trait, a constructor of type "FromDefault" can be added.
+
+
