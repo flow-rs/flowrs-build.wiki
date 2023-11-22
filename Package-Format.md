@@ -583,25 +583,28 @@ It has one input for items of type i32 and one output for items of type String.
 The corresponding JSON definition would look like this: 
 ```
 "SimpleNode":{
-      "inputs":{
-         "input":{
-            "type":{
-               "Type":{
-                  "name":"i32"
-               }
+   "constructors":{
+      
+   },
+   "inputs":{
+      "input":{
+         "type":{
+            "Type":{
+               "name":"i32"
             }
          }
-      },
-      "outputs":{
-         "output":{
-            "type":{
-               "Type":{
-                  "name":"String"
-               }
+      }
+   },
+   "outputs":{
+      "output":{
+         "type":{
+            "Type":{
+               "name":"String"
             }
          }
       }
    }
+}
 ```
 Currently, this node type does not have any constructor function, so let's add a simple constructor: 
 ```
@@ -673,6 +676,8 @@ And the corresponding JSON:
             }
          }
       }
+   },
+   "constructors":{     
    }
 }
 ```
@@ -708,6 +713,7 @@ impl SimpleNode{
 For the JSON definition, there exists no pre-defined constructor that could be used, so we have to define it ourselves explicitly: 
 ```
 "SimpleNode":{
+   ...
    "constructors":{
       "NewWithValue":{
          "NewWithArbitraryArgs":{
