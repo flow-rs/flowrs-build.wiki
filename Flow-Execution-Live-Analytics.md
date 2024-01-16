@@ -46,7 +46,7 @@ As a node developer, you can add metrics, logs and traces to your nodes.
 
 ## Metrics
 
-the [metrics-rs/metrics](https://github.com/metrics-rs/metrics) can be used to expose custom metrics.
+The [metrics-rs/metrics](https://github.com/metrics-rs/metrics) crate can be used to expose custom metrics.
 
 ```rust
 fn on_update(&mut self) -> Result<(), UpdateError> {
