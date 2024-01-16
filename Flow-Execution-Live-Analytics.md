@@ -58,7 +58,7 @@ fn on_update(&mut self) -> Result<(), UpdateError> {
 
 ## logs
 
-The [log](https://github.com/rust-lang/log) crate can be used to log events.
+The [rust-lang/log](https://github.com/rust-lang/log) crate can be used to log events.
 
 ```rust
 fn on_update(&mut self) -> Result<(), UpdateError> {
@@ -72,7 +72,7 @@ These log events will be printed to the console, and displayed as events in the 
 
 ## traces
 
-The [tracing](https://github.com/tokio-rs/tracing) crate can be used to create custom spans and events.
+The [tokio-rs/tracing](https://github.com/tokio-rs/tracing) crate can be used to create custom spans and events.
 
 ```rust
 fn on_update(&mut self) -> Result<(), UpdateError> {
