@@ -41,3 +41,48 @@ Clicking on a span, such as a debug node, opens a detailed view for that span.
 This display als span related attributes, and events (log events), that occurred during the execution of the span.
 
 # Guides for node developers
+
+As a node developer, you can add metrics, logs and traces to your nodes.
+
+## Metrics
+
+the [metrics-rs/metrics](https://github.com/metrics-rs/metrics) can be used to expose custom metrics.
+
+```rust
+fn on_update(&mut self) -> Result<(), UpdateError> {
+    // ...
+    metrics::increment_counter!("custom.debug");
+    // ...
+}
+```
+
+## logs
+
+The [log](https://github.com/rust-lang/log) crate can be used to log events.
+
+```rust
+fn on_update(&mut self) -> Result<(), UpdateError> {
+    // ...
+    log::info!("Hello from debug node");
+    // ...
+}
+```
+
+These log events will be printed to the console, and displayed as events in the trace view.
+
+## traces
+
+The [tracing](https://github.com/tokio-rs/tracing) crate can be used to create custom spans and events.
+
+```rust
+fn on_update(&mut self) -> Result<(), UpdateError> {
+    // custom span
+    let _guard = tracing::info_span!("debug").entered();
+    
+    // custom event
+    tracing::event!(tracing::Level::INFO, "Hello from debug node");
+
+    // ...
+    // _guard is dropped here, ending the span
+}
+```
