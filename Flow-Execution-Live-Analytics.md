@@ -38,7 +38,7 @@ Clicking on a span, such as a debug node, opens a detailed view for that span.
 
 ![](images/trace-event.png)
 
-This display als span related attributes, and events (log events), that occurred during the execution of the span.
+This displays span related attributes, and events (log events), that occurred during the execution of the span.
 
 # Guides for node developers
 
